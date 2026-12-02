@@ -31,6 +31,7 @@ export async function POST(req:Request){
  let d:Record<string,any>={};
  if(action==='save'){const p=schemas[kind].safeParse(data);if(!p.success)return fail(p.error.issues.map(i=>`${i.path.join('.')}: ${i.message}`).join('; '));d=p.data;}
  if(kind==='focus'&&action==='save'&&old)d={...old.data,...d};
+ if(kind==='activity'&&action==='save'&&old?.data.assignment)d.assignment=old.data.assignment;
  const find=(ref:string,k:string)=>es.find(r=>r.id===ref&&r.kind===k);
  let parent:typeof old;
  if(kind==='objective'&&old&&!canEditPlan(old))return fail('Choose Revise plan before changing a submitted, approved, or existing objective.');
